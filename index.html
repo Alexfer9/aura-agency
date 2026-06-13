@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura — Agencia de Diseño Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <div class="noise"></div>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <nav id="navbar">
+    <span class="logo">✦ Aura</span>
+    <ul class="nav-links">
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#work">Proyectos</a></li>
+      <li><a href="#team">Equipo</a></li>
+      <li><a href="#contact" class="nav-cta">Contactar</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="morph-blob"></div>
+      <div class="morph-blob"></div>
+      <div class="morph-blob"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">✦ Creativity meets code</div>
+      <h1 class="reveal" style="transition-delay: 0.1s;">
+        Diseñamos el<br/>
+        <span class="gradient-text">futuro digital</span>
+      </h1>
+      <p class="reveal" style="transition-delay: 0.2s;">
+        Somos una agencia de diseño digital que transforma ideas en experiencias visuales memorables.
+        Creamos marcas, interfaces y mundos digitales que cautivan.
+      </p>
+      <div class="hero-actions reveal" style="transition-delay: 0.3s;">
+        <a href="#work" class="btn btn-primary">Ver proyectos ↓</a>
+        <a href="#contact" class="btn btn-outline">Hablemos</a>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <span class="section-label reveal">✦ Nosotros</span>
+        <h2 class="section-title reveal">Creamos experiencias que trascienden la pantalla</h2>
+        <p class="section-desc reveal" style="transition-delay: 0.1s;">
+          En Aura, combinamos diseño estratégico con tecnología de vanguardia para construir
+          productos digitales que inspiran. Nuestro equipo multidisciplinario trabaja desde
+          la ideación hasta la ejecución, asegurando que cada detalle cuente una historia.
+        </p>
+      </div>
+      <div class="about-stats reveal-right">
+        <div class="stat-card">
+          <div class="stat-number">8+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">Proyectos entregados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24</div>
+          <div class="stat-label">Miembros del equipo</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Clientes satisfechos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="services-header">
+      <span class="section-label reveal">✦ Servicios</span>
+      <h2 class="section-title reveal">Todo lo que necesitas para brillar online</h2>
+      <p class="section-desc reveal" style="transition-delay: 0.1s;">
+        Desde branding hasta desarrollo web, ofrecemos soluciones completas de diseño digital.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal-scale">
+        <div class="service-icon">🖌</div>
+        <h3>Branding</h3>
+        <p>Creamos identidades de marca únicas que conectan con tu audiencia y reflejan tu esencia.</p>
+      </div>
+      <div class="service-card reveal-scale" style="transition-delay: 0.05s;">
+        <div class="service-icon">🌐</div>
+        <h3>Web Design</h3>
+        <p>Diseñamos sitios web interactivos con animaciones fluidas y experiencias memorables.</p>
+      </div>
+      <div class="service-card reveal-scale" style="transition-delay: 0.1s;">
+        <div class="service-icon">📱</div>
+        <h3>UI / UX</h3>
+        <p>Interfaces intuitivas y centradas en el usuario que convierten visitantes en clientes.</p>
+      </div>
+      <div class="service-card reveal-scale" style="transition-delay: 0.15s;">
+        <div class="service-icon">🎥</div>
+        <h3>Motion Graphics</h3>
+        <p>Animaciones y gráficos en movimiento que dan vida a tu marca en todos los formatos.</p>
+      </div>
+      <div class="service-card reveal-scale" style="transition-delay: 0.2s;">
+        <div class="service-icon">📊</div>
+        <h3>Estrategia Digital</h3>
+        <p>Planeamos y ejecutamos estrategias digitales para maximizar tu presencia online.</p>
+      </div>
+      <div class="service-card reveal-scale" style="transition-delay: 0.25s;">
+        <div class="service-icon">✨</div>
+        <h3>3D & Visual</h3>
+        <p>Modelado y visualización 3D para crear experiencias inmersivas e impactantes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="parallax-section" id="parallax-cta" data-speed="0.15">
+    <div class="parallax-bg" id="parallaxBg"></div>
+    <div class="parallax-shape"></div>
+    <div class="parallax-shape"></div>
+    <div class="parallax-shape"></div>
+    <div class="parallax-content">
+      <h2 class="reveal">¿Listo para llevar tu marca al siguiente nivel?</h2>
+      <p class="reveal" style="transition-delay: 0.1s;">
+        Cada proyecto comienza con una conversación. Hablemos sobre cómo podemos ayudarte
+        a crear algo extraordinario juntos.
+      </p>
+      <a href="#contact" class="btn btn-primary reveal" style="transition-delay: 0.2s;">
+        Inicia tu proyecto →
+      </a>
+    </div>
+  </section>
+
+  <section id="work">
+    <div style="text-align: center; margin-bottom: 16px;">
+      <span class="section-label reveal">✦ Proyectos</span>
+      <h2 class="section-title reveal">Trabajos que hablan por sí solos</h2>
+      <p class="section-desc reveal" style="margin: 0 auto; transition-delay: 0.1s;">
+        Una muestra de nuestro portafolio digital.
+      </p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="project-card reveal-scale">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">NOVA</div>
+        <div class="project-overlay">
+          <h4>Nova Tech</h4>
+          <p>Branding & Web Design</p>
+        </div>
+      </div>
+      <div class="project-card reveal-scale" style="transition-delay: 0.1s;">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #2d1b3d, #1a1a2e);">VÉRTICE</div>
+        <div class="project-overlay">
+          <h4>Vértice Studio</h4>
+          <p>UI/UX & Desarrollo</p>
+        </div>
+      </div>
+      <div class="project-card reveal-scale" style="transition-delay: 0.2s;">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #1a2e1a, #16213e);">LUMINA</div>
+        <div class="project-overlay">
+          <h4>Lumina Beauty</h4>
+          <p>E-commerce & Motion</p>
+        </div>
+      </div>
+      <div class="project-card reveal-scale" style="transition-delay: 0.05s;">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #3d1a1a, #1a1a2e);">SOLARIS</div>
+        <div class="project-overlay">
+          <h4>Solaris Energy</h4>
+          <p>Web App & Branding</p>
+        </div>
+      </div>
+      <div class="project-card reveal-scale" style="transition-delay: 0.15s;">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #1a1a3d, #16213e);">KAIROS</div>
+        <div class="project-overlay">
+          <h4>Kairos Agency</h4>
+          <p>Rebranding & Strategy</p>
+        </div>
+      </div>
+      <div class="project-card reveal-scale" style="transition-delay: 0.25s;">
+        <div class="project-placeholder" style="background: linear-gradient(135deg, #2d2d1a, #1a1a2e);">ORBITA</div>
+        <div class="project-overlay">
+          <h4>Órbita Space</h4>
+          <p>3D & Interactive</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" style="background: var(--surface);">
+    <div style="text-align: center;">
+      <span class="section-label reveal">✦ Equipo</span>
+      <h2 class="section-title reveal">Los creativos detrás de cada proyecto</h2>
+      <p class="section-desc reveal" style="margin: 0 auto; transition-delay: 0.1s;">
+        Talentos diversos, una misma visión.
+      </p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">S</div>
+        <h4>Sofía Ramírez</h4>
+        <span>Directora Creativa</span>
+      </div>
+      <div class="team-card reveal" style="transition-delay: 0.1s;">
+        <div class="team-avatar">M</div>
+        <h4>Mateo Torres</h4>
+        <span>Lead Developer</span>
+      </div>
+      <div class="team-card reveal" style="transition-delay: 0.2s;">
+        <div class="team-avatar">V</div>
+        <h4>Valentina Cruz</h4>
+        <span>UX/UI Designer</span>
+      </div>
+      <div class="team-card reveal" style="transition-delay: 0.3s;">
+        <div class="team-avatar">J</div>
+        <h4>Javier Méndez</h4>
+        <span>Motion Designer</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label reveal">✦ Contacto</span>
+        <h3 class="reveal">Hagamos algo increíble juntos</h3>
+        <p class="reveal" style="transition-delay: 0.1s;">
+          Cuéntanos sobre tu proyecto. Estamos listos para escuchar y crear algo único.
+        </p>
+        <div class="contact-detail reveal" style="transition-delay: 0.15s;">
+          <div class="icon">✉</div>
+          <span>hola@aura.agency</span>
+        </div>
+        <div class="contact-detail reveal" style="transition-delay: 0.2s;">
+          <div class="icon">⌂</div>
+          <span>Puyo, Ecuador</span>
+        </div>
+        <div class="contact-detail reveal" style="transition-delay: 0.25s;">
+          <div class="icon">☏</div>
+          <span>+52 55 1234 5678</span>
+        </div>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Nombre" required class="reveal" />
+        <input type="email" placeholder="Email" required class="reveal" style="transition-delay: 0.05s;" />
+        <input type="text" placeholder="Asunto" class="reveal" style="transition-delay: 0.1s;" />
+        <textarea placeholder="Cuéntanos sobre tu proyecto..." required class="reveal" style="transition-delay: 0.15s;"></textarea>
+        <button type="submit" class="btn btn-primary reveal" style="transition-delay: 0.2s;">
+          Enviar mensaje →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Aura — Agencia de Diseño Digital. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,50 +1,69 @@
-const cursor = document.getElementById('cursor');
-const follower = document.getElementById('cursorFollower');
-let mouseX = 0, mouseY = 0;
-let followerX = 0, followerY = 0;
+const isMobile = window.innerWidth < 768 || 'ontouchstart' in window;
+let cursor, follower;
 
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-  cursor.style.left = mouseX + 'px';
-  cursor.style.top = mouseY + 'px';
-});
+if (!isMobile) {
+  cursor = document.getElementById('cursor');
+  follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0;
+  let followerX = 0, followerY = 0;
 
-function animateFollower() {
-  followerX += (mouseX - followerX) * 0.12;
-  followerY += (mouseY - followerY) * 0.12;
-  follower.style.left = followerX + 'px';
-  follower.style.top = followerY + 'px';
-  requestAnimationFrame(animateFollower);
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  }, { passive: true });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button, .project-card, .service-card, .stat-card, .team-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('hover');
+      follower.classList.add('hover');
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('hover');
+      follower.classList.remove('hover');
+    });
+  });
 }
-animateFollower();
-
-document.querySelectorAll('a, button, .project-card, .service-card, .stat-card, .team-card').forEach(el => {
-  el.addEventListener('mouseenter', () => {
-    cursor.classList.add('hover');
-    follower.classList.add('hover');
-  });
-  el.addEventListener('mouseleave', () => {
-    cursor.classList.remove('hover');
-    follower.classList.remove('hover');
-  });
-});
 
 const navbar = document.getElementById('navbar');
+let tickingNav = false;
 window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 80);
-});
+  if (!tickingNav) {
+    requestAnimationFrame(() => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+      tickingNav = false;
+    });
+    tickingNav = true;
+  }
+}, { passive: true });
 
 const parallaxBg = document.getElementById('parallaxBg');
 const parallaxSection = document.getElementById('parallax-cta');
 
-window.addEventListener('scroll', () => {
-  const rect = parallaxSection.getBoundingClientRect();
-  const scrolled = (window.innerHeight - rect.top) * 0.08;
-  if (parallaxBg) {
-    parallaxBg.style.transform = `translateY(${scrolled}px)`;
-  }
-});
+if (parallaxBg && !isMobile) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const rect = parallaxSection.getBoundingClientRect();
+        const scrolled = (window.innerHeight - rect.top) * 0.08;
+        parallaxBg.style.transform = `translateY(${scrolled}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
 
 const observerOptions = {
   threshold: 0.1,
@@ -73,7 +92,7 @@ function resizeCanvas() {
   canvas.height = window.innerHeight;
 }
 resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', resizeCanvas, { passive: true });
 
 class Particle {
   constructor() {
@@ -105,23 +124,33 @@ class Particle {
   }
 }
 
-const particleCount = Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
+const connectDist = isMobile ? 80 : 150;
+const connectOpacity = isMobile ? 0.08 : 0.15;
+const particleCount = isMobile
+  ? Math.min(25, Math.floor(canvas.width * canvas.height / 40000))
+  : Math.min(80, Math.floor(canvas.width * canvas.height / 15000));
+
 for (let i = 0; i < particleCount; i++) {
   particles.push(new Particle());
 }
 
 function connectParticles() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
+  if (isMobile) return;
+  const len = particles.length;
+  for (let i = 0; i < len; i++) {
+    const pi = particles[i];
+    for (let j = i + 1; j < len; j++) {
+      const pj = particles[j];
+      const dx = pi.x - pj.x;
+      const dy = pi.y - pj.y;
+      const dist = dx * dx + dy * dy;
 
-      if (dist < 150) {
-        const opacity = (1 - dist / 150) * 0.15;
+      if (dist < connectDist * connectDist) {
+        const d = Math.sqrt(dist);
+        const opacity = (1 - d / connectDist) * connectOpacity;
         ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.moveTo(pi.x, pi.y);
+        ctx.lineTo(pj.x, pj.y);
         ctx.strokeStyle = `rgba(162, 155, 254, ${opacity})`;
         ctx.lineWidth = 0.5;
         ctx.stroke();
@@ -132,10 +161,11 @@ function connectParticles() {
 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
-    p.update();
-    p.draw();
-  });
+  const len = particles.length;
+  for (let i = 0; i < len; i++) {
+    particles[i].update();
+    particles[i].draw();
+  }
   connectParticles();
   animationId = requestAnimationFrame(animateParticles);
 }
